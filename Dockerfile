@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM alpine:3.24 AS downloader
+FROM alpine:3.25 AS downloader
 
 ARG TARGETARCH
 ARG VERSION=v2.9.6
@@ -20,7 +20,7 @@ RUN apk add --no-cache --upgrade ca-certificates ca-certificates-bundle tar wget
     && tar -xzf /tmp/realm.tar.gz -C /tmp \
     && install -m 0755 /tmp/realm /usr/bin/realm
 
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 
 ARG VERSION=v2.9.6
 
